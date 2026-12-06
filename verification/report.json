@@ -1,0 +1,224 @@
+{
+  "buf1440Dpr1": {
+    "width": 2560,
+    "height": 1440,
+    "clientW": 2560,
+    "clientH": 1440
+  },
+  "responsiveResults": [
+    {
+      "viewport": "1920x1080",
+      "dpr": 1,
+      "drawingBuffer": {
+        "width": 2560,
+        "height": 1440
+      }
+    },
+    {
+      "viewport": "2560x1440",
+      "dpr": 2,
+      "drawingBuffer": {
+        "width": 5120,
+        "height": 2880
+      }
+    },
+    {
+      "viewport": "3440x1440",
+      "dpr": 1,
+      "drawingBuffer": {
+        "width": 3440,
+        "height": 1440
+      }
+    },
+    {
+      "viewport": "1440x900",
+      "dpr": 1,
+      "drawingBuffer": {
+        "width": 2560,
+        "height": 1600
+      }
+    },
+    {
+      "viewport": "1024x768",
+      "dpr": 1,
+      "drawingBuffer": {
+        "width": 2560,
+        "height": 1920
+      }
+    },
+    {
+      "viewport": "768x1024",
+      "dpr": 2,
+      "drawingBuffer": {
+        "width": 2560,
+        "height": 3413
+      }
+    },
+    {
+      "viewport": "390x844",
+      "dpr": 2,
+      "drawingBuffer": {
+        "width": 780,
+        "height": 1688
+      }
+    },
+    {
+      "viewport": "360x800",
+      "dpr": 2,
+      "drawingBuffer": {
+        "width": 720,
+        "height": 1600
+      }
+    }
+  ],
+  "performance": {
+    "environmentNote": "Headless Chromium SwiftShader software WebGL (CPU-emulated GPU)",
+    "avgFpsSoftware": 61.5,
+    "onePercentLowFpsSoftware": 59.9,
+    "avgFrameTimeMsSoftware": 16.25,
+    "p99FrameTimeMsSoftware": 16.7,
+    "rendererStats": {
+      "fps": 44,
+      "frameTimeMs": 22.58,
+      "p99FrameTimeMs": 100,
+      "drawCalls": 56,
+      "triangles": 35452,
+      "textures": 88,
+      "geometries": 43,
+      "jsHeapMB": 30
+    },
+    "heapBefore50CyclesMB": 30,
+    "heapAfter50CyclesMB": 30
+  },
+  "lighthouseScores": {
+    "performance": 33,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "runtimeError": "Waiting for DevTools protocol response has exceeded the allotted time. (Method: Page.captureScreenshot)"
+  },
+  "contentAudit": {
+    "textLength": 7422,
+    "linksCount": 22,
+    "links": [
+      {
+        "text": "About",
+        "href": "#about"
+      },
+      {
+        "text": "Gallery",
+        "href": "#gallery"
+      },
+      {
+        "text": "Projects",
+        "href": "#projects"
+      },
+      {
+        "text": "Research",
+        "href": "#research"
+      },
+      {
+        "text": "Experience",
+        "href": "#experience"
+      },
+      {
+        "text": "Skills",
+        "href": "#skills"
+      },
+      {
+        "text": "Now",
+        "href": "#now"
+      },
+      {
+        "text": "Education",
+        "href": "#education"
+      },
+      {
+        "text": "Contact",
+        "href": "#contact"
+      },
+      {
+        "text": "https://github.com/cheranrajamanikam",
+        "href": "https://github.com/cheranrajamanikam"
+      },
+      {
+        "text": "https://www.linkedin.com/in/cheran-rajamanikam-7977a2268/",
+        "href": "https://www.linkedin.com/in/cheran-rajamanikam-7977a2268/"
+      },
+      {
+        "text": "Download résumé",
+        "href": "/Cheran_Rajamanikam_Resume.pdf"
+      },
+      {
+        "text": "GitHub",
+        "href": "https://github.com/cheranrajamanikam"
+      },
+      {
+        "text": "GitHub",
+        "href": "https://github.com/cheranrajamanikam"
+      },
+      {
+        "text": "GitHub",
+        "href": "https://github.com/cheranrajamanikam"
+      },
+      {
+        "text": "GitHub",
+        "href": "https://github.com/cheranrajamanikam"
+      },
+      {
+        "text": "GitHub",
+        "href": "https://github.com/cheranrajamanikam"
+      },
+      {
+        "text": "GitHub",
+        "href": "https://github.com/cheranrajamanikam"
+      },
+      {
+        "text": "cheranrajamanikam03@gmail.com",
+        "href": "mailto:cheranrajamanikam03@gmail.com"
+      },
+      {
+        "text": "+91 7619231249",
+        "href": "tel:+917619231249"
+      },
+      {
+        "text": "View Resume",
+        "href": "/Cheran_Rajamanikam_Resume.pdf"
+      },
+      {
+        "text": "Download Resume",
+        "href": "/Cheran_Rajamanikam_Resume.pdf"
+      }
+    ],
+    "imgs": [
+      {
+        "src": "/photos/cheran-profile.jpeg",
+        "complete": true,
+        "naturalWidth": 899
+      },
+      {
+        "src": "/photos/cheran-about-mirror.jpg",
+        "complete": true,
+        "naturalWidth": 720
+      },
+      {
+        "src": "/photos/research-presentation.jpeg",
+        "complete": true,
+        "naturalWidth": 1280
+      },
+      {
+        "src": "/photos/technical-presentation.jpeg",
+        "complete": true,
+        "naturalWidth": 1172
+      },
+      {
+        "src": "/photos/google-event.jpeg",
+        "complete": true,
+        "naturalWidth": 900
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": []
+}

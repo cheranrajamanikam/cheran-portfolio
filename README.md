@@ -1,34 +1,63 @@
-# Cheran Portfolio — Full-bleed Interactive 3D Hero
+# Cheran Rajamanikam — 3D Interactive Book Portfolio
 
-This revision replaces the framed, right-column Spline card with a full-bleed 3D background composition. The Spline orbital sculpture fills the hero behind the foreground copy, continues its orbital animation, and responds to mouse/touch movement with a restrained perspective tilt and a subtle press response. The old hero card and focus label are removed.
+A flagship WebGL2 / React Three Fiber 3D desk & interactive hardcover book experience for **Cheran Rajamanikam** (AI/ML Engineer · Full-Stack Developer · Researcher).
 
-The small unframed profile signature keeps the original small portrait (`public/photos/cheran-profile.jpeg`). The About section uses the new mirror portrait (`public/photos/cheran-about-mirror.jpg`). The LinkedIn URL is updated to the supplied profile.
+- **Live / Demo Capture**: [verification/demo_1440p.mp4](verification/demo_1440p.mp4) (2560×1440 capture of loading mosaic, closed hero, cover opening, cascading page curls, hover mosaic FX, zoom, and close)
+- **Shot Spec & Side-by-Side Comparison**: [reference/SHOT_SPEC.md](reference/SHOT_SPEC.md) · [verification/COMPARISON.md](verification/COMPARISON.md)
+- **1440p Performance Report**: [verification/PERFORMANCE_REPORT.md](verification/PERFORMANCE_REPORT.md)
 
-## Run locally
+---
+
+## Run & Build Locally
+
+Requirements: Node.js `>= 20.0.0` (`package.json` `"engines"`).
 
 ```bash
 npm install
 npm run dev
 ```
 
-Production build:
+Production typecheck + Vite build:
 
 ```bash
 npm run build
+npm run preview
 ```
 
-The build script invokes TypeScript and Vite through Node rather than their `.bin` shims, avoiding the executable permission issue previously observed on Vercel.
+---
 
-## Push to the existing GitHub repository
+## Architecture & Data-Driven Spreads
 
-Copy/merge the project files into the existing repository. Preserve the repository's `.git` folder. Then run:
+Every word, link, stat, image, project, publication, experience entry, skill, certification, and education record lives in a single typed source of truth: **`src/data/portfolio.ts`**.
 
-```bash
-git add .
-git commit -m "Replace framed Spline card with interactive full-bleed 3D hero"
-git push
-```
+Both the **3D book spreads** (`src/three/spreadGenerator.ts`), the **Get in Touch drawer** (`src/components/ContactDrawer.tsx`), the **accessible 2D fallback** (`src/components/FallbackPortfolio.tsx`), and the **visually hidden semantic DOM mirror** (`src/components/SemanticMirror.tsx`) read directly from `src/data/portfolio.ts`.
 
-## Spline scene
+### How to Add or Edit a Project Spread
 
-The hero uses the Spline React code export URL in `src/components/SplineHero.tsx`. The already-published scene contains the continuously rotating orbital sculpture; the React wrapper adds responsive pointer parallax so the scene feels interactive without a card frame. The Spline editor document also has an additional internal pointer-response script, which can be published later from **Spline → Export → Code → React → Update** if you want that motion to run on individual 3D objects inside the scene as well.
+1. Add your project object to the `projects` array in `src/data/portfolio.ts` (following the `Project` interface).
+2. Add a spread descriptor to `bookSpreads` in `src/data/portfolio.ts` (sets its index, `pageNumbers`, `tocLabel`, `tocPage`, and visual `theme`).
+3. Add the corresponding spread branch (`else if (spreadIndex === N)`) in `buildSpreadBundle` inside `src/three/spreadGenerator.ts`, registering any clickable buttons/links or mosaic-hover zones via `canvasRectToUv(...)`.
+4. (Optional) Add bespoke vector/procedural artwork in `src/three/spreadArtwork.ts`.
+
+---
+
+## Quality Tiers & 1440p Rendering
+
+Quality is auto-selected on startup (`src/utils/quality.ts`) and can be overridden via URL query parameter (`?quality=ultra`, `?quality=high`, or `?quality=medium`):
+
+| Tier | Default Target | Spread Resolution | Shadows | Postprocessing (`HalfFloat` HDR) | MSAA |
+|---|---|---|---|---|---|
+| **`ultra`** | Capable Desktop GPUs | `4096px` Hero / `2048px` secondary | `4096×4096` | `N8AO`, `DOF`, `Bloom`, `ChromaticAberration` (on flips), `Vignette`, `Noise`, `SMAA`, `ACES_FILMIC` | `8x` |
+| **`high`** | Mid-tier GPUs / fallback | `2048px` | `2048×2048` | `N8AO`, `Bloom`, `ChromaticAberration`, `Vignette`, `Noise`, `SMAA`, `ACES_FILMIC` | `4x` |
+| **`medium`** | Mobile / low-VRAM GPUs | `2048px` | `1024×1024` | `Bloom`, `Vignette`, `ACES_FILMIC` | `0x` |
+
+- **Drawing Buffer Rule**: Desktop viewports enforce `dpr = max(devicePixelRatio, 2560 / innerWidth)` clamped to GPU limits (never capped at `2`), guaranteeing at least `2560×1440` physical pixels on desktop.
+- **Adaptive Safety Net**: Automatically steps down `DOF` → `N8AO` → MSAA/shadow resolution only if sustained frame times exceed `20ms` for `3.2s+` (disabled when an explicit `?quality=` override is active).
+
+---
+
+## Controls
+
+- **Mouse / Pointer**: Click closed cover to open; click Contents entries, links, or buttons; hover editorial phrases/gallery images for the orange pixel-mosaic shader; click spread interior to zoom; drag/swipe horizontally to flip spreads.
+- **Keyboard**: `Enter` opens book; `ArrowRight` / `ArrowLeft` flip spreads; `Esc` exits zoom or closes book; `Tab` navigates all overlay controls and semantic links.
+- **Reduced Motion / Fallback**: `prefers-reduced-motion: reduce` switches to instant calm transitions and disables cursor ring/steam sway; WebGL2-unsupported or context-loss environments automatically render `FallbackPortfolio`.
