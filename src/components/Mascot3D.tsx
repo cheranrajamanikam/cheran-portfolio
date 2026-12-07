@@ -13,22 +13,19 @@ import gsap from 'gsap';
  */
 export const MASCOT_CONFIG = {
   // Sizing & responsive bounds
-  widgetSizeCss: 'clamp(78px, 11vw, 136px)',
+  widgetSizeCss: 'clamp(82px, 11vw, 138px)',
   dprCap: 2,
   coreRadius: 1.0,
   shellRadius: 1.35,
 
-  // Colors & materials (bright luminous electric blue + crisp white glass)
-  coreColor: '#3b82ff',
-  coreEmissive: '#2563eb',
-  coreEmissiveIntensity: 1.05,
-  shellTransmission: 0.94,
+  // Colors & materials (crystal-clear glass shell + deep vibrant royal-blue core)
+  coreColor: '#1e40ff',
+  coreEmissive: '#1d39f2',
+  coreEmissiveIntensity: 0.58,
   shellRoughness: 0.04,
-  shellThickness: 0.42,
-  shellIor: 1.38,
-  shellOpacity: 0.24,
-  fresnelColor: '#e0f2fe',
-  fresnelIntensity: 0.98,
+  shellOpacity: 0.04,
+  fresnelColor: '#ffffff',
+  fresnelIntensity: 1.35,
   faceColor: '#ffffff',
   ringColor: '#ffffff',
 
@@ -128,7 +125,7 @@ export const Mascot3D = forwardRef<MascotHandle, Mascot3DProps>(function Mascot3
     renderer.setClearColor(0x000000, 0);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MASCOT_CONFIG.dprCap));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.48;
+    renderer.toneMappingExposure = 1.22;
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     renderer.domElement.style.display = 'block';
@@ -139,22 +136,22 @@ export const Mascot3D = forwardRef<MascotHandle, Mascot3DProps>(function Mascot3
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
     camera.position.set(0, 0.05, 4.9);
 
-    // Environment reflections for glass shell & clearcoat core
+    // Environment reflections (kept subtle so core stays rich cobalt blue)
     const pmrem = new THREE.PMREMGenerator(renderer);
     const roomEnv = new RoomEnvironment();
     const envRT = pmrem.fromScene(roomEnv, 0.04);
     scene.environment = envRT.texture;
     roomEnv.dispose();
 
-    // Lighting: bright soft key + front fill + vibrant rim + ambient
-    const ambient = new THREE.AmbientLight('#dbeafe', 1.15);
-    const keyLight = new THREE.DirectionalLight('#ffffff', 3.0);
-    keyLight.position.set(3.2, 4.0, 4.5);
-    const frontFill = new THREE.PointLight('#93c5fd', 2.6, 12);
-    frontFill.position.set(0.4, 0.6, 4.2);
-    const rimLight = new THREE.PointLight('#60a5fa', 5.4, 14);
-    rimLight.position.set(-3.2, 1.8, -2.2);
-    const bottomRim = new THREE.PointLight('#22d3ee', 3.2, 10);
+    // Lighting: bright upper-right key + cool rim so core pops like crystal cobalt
+    const ambient = new THREE.AmbientLight('#4f6fff', 0.55);
+    const keyLight = new THREE.DirectionalLight('#ffffff', 2.8);
+    keyLight.position.set(2.8, 3.6, 4.2);
+    const frontFill = new THREE.PointLight('#60a5fa', 2.2, 12);
+    frontFill.position.set(0.9, 1.1, 3.8);
+    const rimLight = new THREE.PointLight('#38bdf8', 4.5, 14);
+    rimLight.position.set(-3.2, -1.6, 1.5);
+    const bottomRim = new THREE.PointLight('#2563eb', 3.0, 10);
     bottomRim.position.set(1.8, -2.8, 1.5);
     scene.add(ambient, keyLight, frontFill, rimLight, bottomRim);
 
@@ -182,32 +179,29 @@ export const Mascot3D = forwardRef<MascotHandle, Mascot3DProps>(function Mascot3
     const coreGroup = new THREE.Group();
     dragGroup.add(coreGroup);
 
-    const coreGeo = trackGeo(new THREE.SphereGeometry(MASCOT_CONFIG.coreRadius, 40, 40));
+    const coreGeo = trackGeo(new THREE.SphereGeometry(MASCOT_CONFIG.coreRadius, 48, 48));
     const coreMat = trackMat(
       new THREE.MeshPhysicalMaterial({
         color: MASCOT_CONFIG.coreColor,
         emissive: MASCOT_CONFIG.coreEmissive,
         emissiveIntensity: MASCOT_CONFIG.coreEmissiveIntensity,
-        roughness: 0.14,
-        metalness: 0.06,
+        roughness: 0.16,
+        metalness: 0.04,
         clearcoat: 1.0,
-        clearcoatRoughness: 0.08,
-        envMapIntensity: 1.25,
+        clearcoatRoughness: 0.06,
+        envMapIntensity: 0.35,
       })
     );
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     coreGroup.add(coreMesh);
 
-    // 2. Face attached to front (+Z) of core
+    // 2. Face attached to front (+Z) of core (pure crisp glowing white)
     const faceGroup = new THREE.Group();
     coreGroup.add(faceGroup);
 
     const faceMat = trackMat(
-      new THREE.MeshStandardMaterial({
+      new THREE.MeshBasicMaterial({
         color: MASCOT_CONFIG.faceColor,
-        emissive: MASCOT_CONFIG.faceColor,
-        emissiveIntensity: 0.9,
-        roughness: 0.2,
       })
     );
 
@@ -281,28 +275,26 @@ export const Mascot3D = forwardRef<MascotHandle, Mascot3DProps>(function Mascot3
     const ring2 = makeDoubleRing(MASCOT_CONFIG.ring2Radius, MASCOT_CONFIG.ring2TiltDeg);
     ringsContainer.add(ring1.pivot, ring2.pivot);
 
-    // 4. Outer glass shell (1.35x inner core) with subtle white fresnel rim glow
+    // 4. Outer glass shell (1.35x inner core) — crystal clear center with crisp luminous white Fresnel rim
     const shellGroup = new THREE.Group();
     dragGroup.add(shellGroup);
 
-    const shellGeo = trackGeo(new THREE.SphereGeometry(MASCOT_CONFIG.shellRadius, 44, 44));
+    const shellGeo = trackGeo(new THREE.SphereGeometry(MASCOT_CONFIG.shellRadius, 48, 48));
     const shellMat = trackMat(
       new THREE.MeshPhysicalMaterial({
-        color: '#e8f1ff',
-        transmission: MASCOT_CONFIG.shellTransmission,
+        color: '#ffffff',
         roughness: MASCOT_CONFIG.shellRoughness,
-        thickness: MASCOT_CONFIG.shellThickness,
-        ior: MASCOT_CONFIG.shellIor,
+        metalness: 0.0,
         transparent: true,
         opacity: MASCOT_CONFIG.shellOpacity,
         clearcoat: 1.0,
-        clearcoatRoughness: 0.04,
-        envMapIntensity: 1.5,
+        clearcoatRoughness: 0.03,
+        envMapIntensity: 0.65,
         depthWrite: false,
       })
     );
 
-    // Subtle white fresnel rim shader patch so glass reads crisply on dark TV surfaces
+    // Sharp pure-white Fresnel rim glow so glass bubble matches reference cleanly without hazing the core
     shellMat.onBeforeCompile = (shader) => {
       shader.uniforms.uRimCol = { value: new THREE.Color(MASCOT_CONFIG.fresnelColor) };
       shader.uniforms.uRimAmt = { value: MASCOT_CONFIG.fresnelIntensity };
@@ -315,43 +307,54 @@ export const Mascot3D = forwardRef<MascotHandle, Mascot3DProps>(function Mascot3
         '#include <dithering_fragment>',
         `
         vec3 vDir = normalize(vViewPosition);
-        float fresnel = pow(1.0 - clamp(abs(dot(normalize(vNormal), vDir)), 0.0, 1.0), 2.6);
-        gl_FragColor.rgb += uRimCol * fresnel * uRimAmt;
-        gl_FragColor.a = clamp(gl_FragColor.a + fresnel * 0.42, 0.0, 0.95);
+        float ndotv = clamp(abs(dot(normalize(vNormal), vDir)), 0.0, 1.0);
+        float rimSharp = pow(1.0 - ndotv, 3.4);
+        float rimSoft = pow(1.0 - ndotv, 1.8) * 0.22;
+        float rimTotal = clamp(rimSharp * uRimAmt + rimSoft, 0.0, 1.0);
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, uRimCol, 0.85) + uRimCol * rimSharp * 0.75;
+        gl_FragColor.a = clamp(0.02 + rimTotal * 0.92, 0.0, 0.98);
         #include <dithering_fragment>
         `
       );
     };
-    shellMat.customProgramCacheKey = () => 'mascot-glass-fresnel';
+    shellMat.customProgramCacheKey = () => 'mascot-crystal-fresnel-v2';
 
     const shellMesh = new THREE.Mesh(shellGeo, shellMat);
     shellGroup.add(shellMesh);
 
-    // 5. Specular highlight streaks on the outer shell
+    // 5. Crisp bright white specular highlight streaks on upper-right glass arc (matching reference)
     const streakMat = trackMat(
       new THREE.MeshBasicMaterial({
         color: '#ffffff',
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.96,
         depthWrite: false,
       })
     );
     const streakCurve1 = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.78, 0.92, 0.62),
-      new THREE.Vector3(-0.56, 1.08, 0.58),
-      new THREE.Vector3(-0.28, 1.17, 0.56),
+      new THREE.Vector3(0.18, 1.18, 0.62),
+      new THREE.Vector3(0.45, 1.08, 0.66),
+      new THREE.Vector3(0.68, 0.94, 0.66),
     ]);
     const streak1 = new THREE.Mesh(
-      trackGeo(new THREE.TubeGeometry(streakCurve1, 14, 0.022, 8, false)),
+      trackGeo(new THREE.TubeGeometry(streakCurve1, 16, 0.032, 8, false)),
       streakMat
     );
+    const streakCurve2 = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.76, 0.82, 0.7),
+      new THREE.Vector3(0.92, 0.62, 0.72),
+    ]);
     const streak2 = new THREE.Mesh(
-      trackGeo(new THREE.CapsuleGeometry(0.018, 0.09, 6, 10)),
+      trackGeo(new THREE.TubeGeometry(streakCurve2, 12, 0.028, 8, false)),
       streakMat
     );
-    streak2.position.set(0.74, -0.78, 0.8);
-    streak2.rotation.set(0.3, 0.2, 0.72);
-    shellGroup.add(streak1, streak2);
+    const streakDot = new THREE.Mesh(
+      trackGeo(new THREE.CapsuleGeometry(0.022, 0.06, 6, 10)),
+      streakMat
+    );
+    streakDot.position.set(0.02, 1.22, 0.56);
+    streakDot.rotation.set(0.1, 0.1, 1.38);
+    shellGroup.add(streak1, streak2, streakDot);
 
     // Animation state
     const animState = {
@@ -658,7 +661,7 @@ export const Mascot3D = forwardRef<MascotHandle, Mascot3DProps>(function Mascot3
       style={{
         width: MASCOT_CONFIG.widgetSizeCss,
         height: MASCOT_CONFIG.widgetSizeCss,
-        filter: 'drop-shadow(0 0 18px rgba(59, 130, 255, 0.42))',
+        filter: 'drop-shadow(0 0 22px rgba(59, 130, 255, 0.55))',
       }}
       className={`pointer-events-auto cursor-grab active:cursor-grabbing select-none ${className}`}
     />
