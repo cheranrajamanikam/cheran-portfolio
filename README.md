@@ -1,34 +1,25 @@
-# Cheran Portfolio — Full-bleed Interactive 3D Hero
+# Cheran Rajamanikam — 3D Portfolio
 
-This revision replaces the framed, right-column Spline card with a full-bleed 3D background composition. The Spline orbital sculpture fills the hero behind the foreground copy, continues its orbital animation, and responds to mouse/touch movement with a restrained perspective tilt and a subtle press response. The old hero card and focus label are removed.
+Interactive 3D personal portfolio built with **Vite + React + TypeScript**, **Three.js / React Three Fiber**, **@react-three/drei**, **@react-three/postprocessing**, **GSAP**, and **Zustand**.
 
-The small unframed profile signature keeps the original small portrait (`public/photos/cheran-profile.jpeg`). The About section uses the new mirror portrait (`public/photos/cheran-about-mirror.jpg`). The LinkedIn URL is updated to the supplied profile.
-
-## Run locally
+## Run & Build
 
 ```bash
 npm install
-npm run dev
+npm run dev       # Start local dev server
+npm run typecheck # Run TypeScript type checks
+npm run build     # Production bundle in dist/
+npm run preview   # Preview production build
 ```
 
-Production build:
+## How to edit your details
 
-```bash
-npm run build
-```
+All personal content, experience, projects, research publications, achievements, photo captions, skills, and links live in **one single file**:
 
-The build script invokes TypeScript and Vite through Node rather than their `.bin` shims, avoiding the executable permission issue previously observed on Vercel.
+- [`src/data/profile.ts`](src/data/profile.ts)
 
-## Push to the existing GitHub repository
-
-Copy/merge the project files into the existing repository. Preserve the repository's `.git` folder. Then run:
-
-```bash
-git add .
-git commit -m "Replace framed Spline card with interactive full-bleed 3D hero"
-git push
-```
-
-## Spline scene
-
-The hero uses the Spline React code export URL in `src/components/SplineHero.tsx`. The already-published scene contains the continuously rotating orbital sculpture; the React wrapper adds responsive pointer parallax so the scene feels interactive without a card frame. The Spline editor document also has an additional internal pointer-response script, which can be published later from **Spline → Export → Code → React → Update** if you want that motion to run on individual 3D objects inside the scene as well.
+### Updating Photos & Project Covers
+- Gallery photos live in `public/photos/` (`presenting.jpg`, `poster-session.jpg`, `g-lobby.jpg`, `event.jpg`, `outdoors.jpg`, plus the main hero portrait `hero-iphone.jpg`).
+- To confirm unverified gallery event captions, search for `TODO` in `src/data/profile.ts` and replace the placeholder captions.
+- Project screenshots live in `public/projects/` (e.g. `hangup-*.png/.jpg`, `bolbahi-*.jpg`). Adding `screenshots` entries in `src/data/profile.ts` automatically replaces the procedural cover for that project.
+- Your resume PDF lives at `public/resume.pdf` (displayed as `cheran-rajamanikam-resume.pdf`). Replace `public/resume.pdf` with any updated export without changing any component code.

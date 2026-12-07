@@ -1,3 +1,13 @@
-export default { content: ['./index.html','./src/**/*.{ts,tsx}'],
-  theme: { extend: { fontFamily: { sans: ['Geist','Inter','system-ui','sans-serif'], mono: ['Geist Mono','ui-monospace','monospace'] },
-    colors: { bg:'#09090b', card:'#111114', line:'rgba(255,255,255,.08)', accent:'#7c9cff' } } } }
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+    },
+  },
+  plugins: [],
+};
